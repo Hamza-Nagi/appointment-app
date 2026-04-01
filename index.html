@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mon App</title>
+  <style>
+body {
+  font-family: Arial;
+  background-color: #f5f5f5;
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+li {
+  background: white;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+<h1>📅 Gestion des rendez-vous patients</h1>
+
+<input type="text" id="name" placeholder="Nom du patient">
+<input type="date" id="date">
+
+<button onclick="addAppointment()">Ajouter</button>
+
+<h2>Liste des rendez-vous :</h2>
+<ul id="list"></ul>
+</body>
+</html>
+<script>
+let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+displayAppointments();
+function addAppointment() {
+  let name = document.getElementById("name").value;
+  let date = document.getElementById("date").value;
+
+  if (name === "" || date === "") {
+    alert("Remplis tous les champs ❗");
+    return;
+  }
+
+  let appointment = {
+    name: name,
+    date: date
+  };
+
+  appointments.push(appointment);
+
+  displayAppointments();
+  localStorage.setItem("appointments", JSON.stringify(appointments));
+}
+
+function displayAppointments() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+ appointments.forEach(function(app, index) {
+  let li = document.createElement("li");
+
+  li.innerText = app.name + " - " + app.date;
+
+  let btn = document.createElement("button");
+  btn.innerText = "Supprimer";
+
+  btn.onclick = function() {
+    deleteAppointment(index);
+  };
+  btn.style.backgroundColor = "red";
+  btn.style.marginLeft = "10px";
+
+  li.appendChild(btn);
+
+  list.appendChild(li);
+});
+}
+function deleteAppointment(index) {
+  appointments.splice(index, 1);
+  displayAppointments();
+  localStorage.setItem("appointments", JSON.stringify(appointments));
+}
+</script>
